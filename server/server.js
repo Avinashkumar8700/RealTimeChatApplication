@@ -8,9 +8,9 @@ import { fileURLToPath } from 'url';
 import multer from 'multer';
 
 // Config
-dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 // Database (SQLite - auto-initializes)
 import { initializeDatabase } from './config/db.js';
@@ -20,6 +20,7 @@ import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
+import groupRoutes from './routes/groupRoutes.js';
 
 // Socket
 import { setupSocket } from './socket/socketHandler.js';
@@ -52,6 +53,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/chats', chatRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/groups', groupRoutes);
 
 // File upload route
 const storage = multer.diskStorage({

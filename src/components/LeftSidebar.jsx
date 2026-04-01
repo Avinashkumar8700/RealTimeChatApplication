@@ -1,24 +1,32 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
+import { useChat } from '../context/ChatContext.jsx';
 
-const LeftSidebar = ({ darkMode, setDarkMode }) => {
+const LeftSidebar = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const { user, logout } = useAuth();
-
-    const getActiveClass = (paths) => {
-        if (Array.isArray(paths)) {
-            return paths.some(path => location.pathname.startsWith(path)) ? 'active' : '';
-        }
-        return location.pathname === paths ? 'active' : '';
-    };
+    const { darkMode, setDarkMode } = useTheme();
+    const { sidebarTab, setSidebarTab } = useChat();
 
     const handleLogout = (e) => {
         e.preventDefault();
         logout();
         navigate('/signin');
     };
+
+    const handleTabClick = (tab) => (e) => {
+        e.preventDefault();
+        setSidebarTab(tab);
+        // Navigate to chat if not already there
+        if (location.pathname !== '/chat' && !location.pathname.startsWith('/chat/')) {
+            navigate('/chat');
+        }
+    };
+
+    const isActiveTab = (tab) => sidebarTab === tab ? 'active' : '';
 
     return (
         <div className="sidebar-menu">
@@ -31,37 +39,32 @@ const LeftSidebar = ({ darkMode, setDarkMode }) => {
                 <div className="main-menu">
                     <ul className="nav">
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Chats" className="tooltip-primary">
-                            <Link to="/chat" className={`nav-link ${getActiveClass(['/chat', '/group-chat', '/'])}`} data-bs-toggle="tab" data-bs-target="#chat-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('chats')}`} onClick={handleTabClick('chats')}>
                                 <i className="ti ti-message-2-heart"></i>
-                            </Link>
+                            </a>
                         </li>
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Contacts" className="tooltip-primary">
-                            <a href="#contact-menu" className={`nav-link ${getActiveClass('/contacts')}`} data-bs-toggle="tab" data-bs-target="#contact-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('contacts')}`} onClick={handleTabClick('contacts')}>
                                 <i className="ti ti-user-shield"></i>
                             </a>
                         </li>
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Groups" className="tooltip-primary">
-                            <a href="#group-menu" className={`nav-link ${getActiveClass('/groups')}`} data-bs-toggle="tab" data-bs-target="#group-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('groups')}`} onClick={handleTabClick('groups')}>
                                 <i className="ti ti-users-group"></i>
                             </a>
                         </li>
-                        <li data-bs-toggle="tooltip" data-bs-placement="right" title="Status" className="tooltip-primary">
-                            <Link to="/status" className={`nav-link ${getActiveClass('/status')}`} data-bs-toggle="tab" data-bs-target="#status-menu">
-                                <i className="ti ti-circle-dot"></i>
-                            </Link>
-                        </li>
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Calls" className="tooltip-primary">
-                            <Link to="/all-calls" className={`nav-link ${getActiveClass('/all-calls')}`} data-bs-toggle="tab" data-bs-target="#call-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('calls')}`} onClick={handleTabClick('calls')}>
                                 <i className="ti ti-phone-call"></i>
-                            </Link>
+                            </a>
                         </li>
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Profile" className="tooltip-primary">
-                            <a href="#profile-menu" className={`nav-link ${getActiveClass('/profile')}`} data-bs-toggle="tab" data-bs-target="#profile-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('profile')}`} onClick={handleTabClick('profile')}>
                                 <i className="ti ti-user-circle"></i>
                             </a>
                         </li>
                         <li data-bs-toggle="tooltip" data-bs-placement="right" title="Settings" className="tooltip-primary">
-                            <a href="#setting-menu" className={`nav-link ${getActiveClass('/settings')}`} data-bs-toggle="tab" data-bs-target="#setting-menu">
+                            <a href="#" className={`nav-link ${isActiveTab('settings')}`} onClick={handleTabClick('settings')}>
                                 <i className="ti ti-settings"></i>
                             </a>
                         </li>
@@ -70,11 +73,8 @@ const LeftSidebar = ({ darkMode, setDarkMode }) => {
                 <div className="profile-menu">
                     <ul>
                         <li>
-                            <a href="#" onClick={(e) => { e.preventDefault(); setDarkMode(true); }} className={`dark-mode-toggle ${darkMode ? '' : 'active'}`}>
-                                <i className="ti ti-moon"></i>
-                            </a>
-                            <a href="#" onClick={(e) => { e.preventDefault(); setDarkMode(false); }} className={`dark-mode-toggle ${darkMode ? 'active' : ''}`}>
-                                <i className="ti ti-sun"></i>
+                            <a href="#" onClick={(e) => { e.preventDefault(); setDarkMode(!darkMode); }} className="dark-mode-toggle">
+                                <i className={`ti ${darkMode ? 'ti-sun' : 'ti-moon'}`}></i>
                             </a>
                         </li>
                         <li>

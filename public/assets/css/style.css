@@ -16703,3 +16703,46 @@ span.select2-container.select2-container--default.select2-container--open {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+.chat-footer form {
+  display: flex;
+  flex-direction: column;
+  align-items: start !important;
+  display: -webkit-flex;
+  align-items: end;
+  -webkit-align-items: end;
+  position: fixed;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background-color: #FFF;
+  border-top: 1px solid #E8E8E9;
+  padding: 10px 16px;
+}
+
+.chat-action-btns {
+  position: relative;
+}
+
+.chat-action-btns ul {
+  display: flex;
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  gap: 5px;
+  font-size: 20px;
+}
+
+.chat-search-group {
+  width: stretch;
+}
+
+.form-control.chat_form {
+  padding-left: 60px;
+}
+
+.chat-send-btn {
+  position: absolute;
+  right: 17px;
+}

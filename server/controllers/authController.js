@@ -48,6 +48,8 @@ export async function register(req, res) {
 // Login user
 export async function login(req, res) {
     try {
+        console.log('Login attempt body:', req.body);
+        console.log('Login attempt headers:', req.headers);
         const { email, password } = req.body;
 
         if (!email || !password) {

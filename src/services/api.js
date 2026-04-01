@@ -99,6 +99,37 @@ export async function deleteMessage(id) {
     return request(`/messages/${id}`, { method: 'DELETE' });
 }
 
+// ===== GROUPS =====
+export async function getGroups() {
+    return request('/groups');
+}
+
+export async function updateGroup(groupId, data) {
+    return request(`/groups/${groupId}`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+    });
+}
+
+export async function addGroupMembers(groupId, memberIds) {
+    return request(`/groups/${groupId}/members`, {
+        method: 'POST',
+        body: JSON.stringify({ memberIds }),
+    });
+}
+
+export async function removeGroupMember(groupId, userId) {
+    return request(`/groups/${groupId}/members/${userId}`, { method: 'DELETE' });
+}
+
+export async function leaveGroup(groupId) {
+    return request(`/groups/${groupId}/leave`, { method: 'PUT' });
+}
+
+export async function deleteGroup(groupId) {
+    return request(`/groups/${groupId}`, { method: 'DELETE' });
+}
+
 // ===== FILE UPLOAD =====
 export async function uploadFile(file) {
     const token = localStorage.getItem('token');

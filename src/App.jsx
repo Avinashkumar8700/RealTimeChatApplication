@@ -13,11 +13,6 @@ import ForgotPassword from './pages/ForgotPassword';
 
 // App Pages
 import Chat from './pages/Chat';
-import GroupChat from './pages/GroupChat';
-import Status from './pages/Status';
-import MyStatus from './pages/MyStatus';
-import UserStatus from './pages/UserStatus';
-import AllCalls from './pages/AllCalls';
 
 // Protected Route wrapper
 function ProtectedRoute({ children }) {
@@ -52,14 +47,9 @@ function App() {
                 <Route path="/" element={<Navigate to="/chat" replace />} />
                 <Route path="/chat" element={<Chat />} />
                 <Route path="/chat/:chatId" element={<Chat />} />
-                <Route path="/group-chat" element={<GroupChat />} />
-                <Route path="/status" element={<Status />} />
-                <Route path="/my-status" element={<MyStatus />} />
-                <Route path="/user-status" element={<UserStatus />} />
-                <Route path="/all-calls" element={<AllCalls />} />
             </Route>
 
-            {/* Auth Routes with Split Screen */}
+            {/* Auth Routes */}
             <Route element={<AuthLayout />}>
                 <Route path="/signin" element={<SignIn />} />
                 <Route path="/signup" element={<SignUp />} />
